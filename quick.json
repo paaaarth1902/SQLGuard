@@ -1,0 +1,28 @@
+{
+    "scaffolding": {
+        "fastapi": "Theframework used to build the APIs I will need",
+        "uvicorn": "ASGI web server implementation for python and a standadr for 2 computers to communicate", 
+        "sqlalchemy": "One of the ORM models to get full power of SQL w/o actully writing the queries",
+        "asyncpg": "Asyncpg is an efficient, clean implementation of PostgreSQL server binary protocol for use with Pythons asyncio framework",
+        "redis": "Caching and rate limiting tool",
+        "pydantic": "Schema validation tool to act as guard for incoming requests to server and outgoing responses to client"
+    }, 
+    "docker-compose": {
+        "what": "A place to define the service that we will need in order to run this application",
+        "why": "using it to in order to save time and efforts required to have postgresql and redis installed and configurd locally",
+        "how": "Create the file. Define services that wil be needed. DB and redis for me. Define image that willl be needed for each service. DB Service needs environment defined alongside the DB, User and password variables.",
+        "Then": "Compose the file in root folder and the docker container will be created for us with the DB and redis containers which uses the public images as we define in .yml "
+    }, 
+    "health-probe":{
+        "what": "Simple fastAPI get endpoint to see if application is working fine or not"
+    },
+    "validator.py": {
+        "what": "Validation function to make sure SQL query that LLM responds is not having ay malicious keywords, trailing spaces, has some limit",
+        "how": "This fucntion will act as guard and will sit between the LLM response and the actual DB to make sure only processed, readonly SQL query goes into the DB"
+    },
+    "config.py": {
+        "what": "A storehouse for all configurations and settings we will need in the service",
+        "Why": "Storing URLs, pvt keys, paths, limits in config lets use them without needing to type them inside code files", 
+        "how": "The run of this file automatically loads variables from env file into a Python object"
+    }
+}
