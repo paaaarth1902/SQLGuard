@@ -29,5 +29,9 @@
         "what": "A place to store connection pooling (engine), drivers and sessions that the endpoints uses.",
         "why": "We need a driver to translate python we use to binary network protocol to talk to DB and vice versa. We need to establish a connection which is basically a TCP socket we open while a session is actual conversation that happens over this socket",
         "how": "SQl Alchemy creates 10 connections on startup and stores them in a pool. The requets hitting any endpoint that has DB dependancy will access any free connection from these 10 and if 11th comes, it gets queued up - which is fraction of sec behaviour, while the engine keeps the connectionsopen for lifetime of app"
+    }, 
+    "db.py-2": {
+        "what": "A sandbox utility method to execute untrusted raw SQL query that we get from LLM without letting them actually alter the live data in DB."
+        
     }
 }
