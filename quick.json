@@ -24,5 +24,25 @@
         "what": "A storehouse for all configurations and settings we will need in the service",
         "Why": "Storing URLs, pvt keys, paths, limits in config lets use them without needing to type them inside code files", 
         "how": "The run of this file automatically loads variables from env file into a Python object"
+    },
+    "db.py-1": {
+        "what": "A place to store connection pooling (engine), drivers and sessions that the endpoints uses.",
+        "why": "We need a driver to translate python we use to binary network protocol to talk to DB and vice versa. We need to establish a connection which is basically a TCP socket we open while a session is actual conversation that happens over this socket",
+        "how": "SQl Alchemy creates 10 connections on startup and stores them in a pool. The requets hitting any endpoint that has DB dependancy will access any free connection from these 10 and if 11th comes, it gets queued up - which is fraction of sec behaviour, while the engine keeps the connectionsopen for lifetime of app"
+    }, 
+    "db.py-2": {
+        "what": "A sandbox utility method to execute untrusted raw SQL query that we get from LLM with restrictions",
+        "why": "To make sure the query LLM generated is not heavy joins, delets, drops and stuff like that",
+        "how": "This happens by creating a isolated DB session and setting transaction read-only, with a time constraint of 2s and get results and return"
+    }, 
+    "models.py": {
+        "what": "Table structure in the DB with SQLAlchemy syntax and helpers",
+        "why": "The data lives in these tables. We have SQLAlchmey as ORM so we dont need to write the queries for table creations and stuff like that",
+        "how": "SQlAlchemy syntax helps in creating columns in each table in a way that our python code knows what the column name and type is (left side of definition) and the DB knows for any constraints or notes for the DB to enforce on this column"
+    },
+    "/alembic": {
+        "what": "SQLAlchemy's migration runner",
+        "why": "To actually run the scripts that create the tables we defines in models.py",
+        "how": "we add alembic package, init it, add our base model from app, along with Database URL through the config and set sqlalcemyurl to our DB URL and run the revision and upgrade commands"
     }
 }
