@@ -35,6 +35,11 @@
         "why": "To make sure the query LLM generated is not heavy joins, delets, drops and stuff like that",
         "how": "This happens by creating a isolated DB session and setting transaction read-only, with a time constraint of 2s and get results and return"
     }, 
+    "db.py-3": {
+        "what": "build schema context method",
+        "why": "For LLM model to understand how the DB looks like w/o actually connecting the LLM model to the DB.",
+        "how": "get tables from Base.metadata, For each table loop over that table, columns and print the metadata we need like table name, column name, FKs, comments"
+    },
     "models.py": {
         "what": "Table structure in the DB with SQLAlchemy syntax and helpers",
         "why": "The data lives in these tables. We have SQLAlchmey as ORM so we dont need to write the queries for table creations and stuff like that",
@@ -44,5 +49,10 @@
         "what": "SQLAlchemy's migration runner",
         "why": "To actually run the scripts that create the tables we defines in models.py",
         "how": "we add alembic package, init it, add our base model from app, along with Database URL through the config and set sqlalcemyurl to our DB URL and run the revision and upgrade commands"
+    }, 
+    "seedDB.py": {
+        "what": "Plain python script to populate DB with incidents and Service requests and users",
+        "why": "To have some data for POC",
+        "how": "We create some template titles for INCs and SRs along with some users. We start a session with the DB and if user exists in DB, immediately return as DB is already seeded. Then create inidents and SR lists and populate these lists with titles, requestors, assignees, priorities, etc. Add the list in respective table and close the session"
     }
 }
