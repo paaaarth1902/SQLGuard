@@ -54,5 +54,15 @@
         "what": "Plain python script to populate DB with incidents and Service requests and users",
         "why": "To have some data for POC",
         "how": "We create some template titles for INCs and SRs along with some users. We start a session with the DB and if user exists in DB, immediately return as DB is already seeded. Then create inidents and SR lists and populate these lists with titles, requestors, assignees, priorities, etc. Add the list in respective table and close the session"
+    },
+    "llm.py": {
+        "what": "Communication script to send the system prompt along with user's query and DB structure to the LLM. ",
+        "why": "This helps the user's query to reach the LLM with needed context and improves the quality of the response.",
+        "how": "Create a system prompt. Append the DB schema and todays date to it. Pass it as message along with roles for LLm. system is for the LLM and user role will contain user's question. If previous SQL generated gives an error, cpture that error and send it back to LLM and ask for better query. Capture LLM's response and capture actual query in `plan = response.choices[0].message.parsed` and return it. The sumarise method takes question, sql and passes Summary prompt along with the message to LLM to get summarised response"
+    },
+    "service.py": {
+        "what": "The pipeline that connects multiple pieces together and runs multiple utilities",
+        "why": "A single orchestrator is needed for central module that main file calls to execute instead of cluttering endpoint controller with multiple method calls",
+        "how": "Pass the schema context, question to the generate_sql method, and if query returned answerable (which LLm sets) capture query retunrf in variable, validate that query, run it as readonly against DB and return the result. Pass the rows retuned to rows and if summarise is TRUE pass the rows and other parameters to summarise function and return the o/p"
     }
 }
