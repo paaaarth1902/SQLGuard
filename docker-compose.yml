@@ -11,9 +11,23 @@ services:
       - pgdata:/var/lib/postgresql/data
   redis:
     image: "redis:7-alpine"
+    container_name: redis
+    restart: always
     volumes:
-      - redisdata:/data
+      - redis_volume_data:/data
+    ports:
+      - "6379:6379"
+  redis_insight:
+    image: redis/redisinsight:latest
+    container_name: redis_insight
+    restart: always
+    ports:
+      - "5540:5540"
+    volumes:
+      - redis_insight_volume_data:/data
+
 volumes:
   pgdata:
-  redisdata:
+  redis_volume_data:
+  redis_insight_volume_data:
 
