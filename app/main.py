@@ -31,10 +31,9 @@ async def db_redis_health_check(db: AsyncSession = Depends(get_async_db)):
         return {
             "status": "ok"
         }
-    except Exception:
-        return HTTPException(status_code=503, detail="DB connection failed")
-
-
+    except Exception as e:
+        logger.error("Readiness check failed : %s", e)
+        raise HTTPException(status_code=503, detail="DB connection failed")
 
 
 @app.post("/ask")
